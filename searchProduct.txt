@@ -1,0 +1,11 @@
+Module Name: Search Product
+
+This module searches for a product using its product ID.
+
+Operations:
+- Accepts product ID from the user.
+- Reads file record by record.
+- Displays product details if found.
+- Shows an error message if not found.
+
+This module allows quick retrieval of specific product information.

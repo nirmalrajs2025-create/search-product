@@ -1,0 +1,31 @@
+// Module to search for a product
+void searchProduct() {
+    struct Product p;
+    FILE *fp = fopen("products.txt", "r");
+    int id, found = 0;
+
+    if (fp == NULL) {
+        printf("No records found.\n");
+        return;
+    }
+
+    printf("Enter Product ID to search: ");
+    scanf("%d", &id);
+
+    while (fscanf(fp, "%d|%[^|]|%d|%f\n",
+                  &p.productId, p.name, &p.quantity, &p.price) != EOF) {
+        if (p.productId == id) {
+            printf("\nRecord Found:\n");
+            printf("ID: %d\nName: %s\nQty: %d\nPrice: %.2f\n",
+                   p.productId, p.name, p.quantity, p.price);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        printf("Product not found.\n");
+    }
+
+    fclose(fp);
+}
